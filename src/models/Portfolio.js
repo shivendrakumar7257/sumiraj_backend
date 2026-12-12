@@ -29,6 +29,11 @@ const portfolioSchema = new mongoose.Schema(
       default: "",
       trim: true
     },
+    builtUpArea: {
+      type: String,
+      default: "",
+      trim: true
+    },
     thumbnail: {
       type: String,
       default: "",

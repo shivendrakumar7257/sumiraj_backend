@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 
 /**
- * Generates an Access Token valid for 15 days.
+ * Generates an Access Token valid for 45 days.
  * @param {string} userId 
  * @param {string} email 
  * @param {string} role 
@@ -14,7 +14,7 @@ const generateAccessToken = (userId, email, role) => {
   return jwt.sign(
     { _id: userId, email, role },
     process.env.JWT_ACCESS_SECRET,
-    { expiresIn: "15d" }
+    { expiresIn: "45d" }
   );
 };
 
