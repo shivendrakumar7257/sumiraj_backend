@@ -78,7 +78,7 @@ Sumiraj-backend/
 
 *   **Node.js & Express.js**
 *   **MongoDB Atlas & Mongoose**
-*   **JWT Authentication**: Implements double token verification (15-day Access Tokens + 15-day Refresh Tokens).
+*   **JWT Authentication**: Implements double token verification (45-day Access Tokens + 15-day Refresh Tokens).
 *   **Helmet**: Enforces secure HTTP headers.
 *   **CORS**: Confines client access to designated domains.
 *   **Morgan**: Console logger for network queries.
@@ -178,10 +178,10 @@ Define the configuration variables inside `.env`:
 *   `DELETE /:id` - Deletes an enquiry. Protected (Admin only).
 
 #### 4. Portfolio Module (`/api/portfolio`)
-*   `GET /` - Gets all portfolio items. Supports search, category, featured, and pagination filters. Public.
-*   `GET /:slug` - Gets single portfolio item details by unique URL slug. Public.
-*   `POST /` - Creates a new portfolio item (Slug auto-generated from title). Protected (Admin only).
-*   `PUT /:id` - Updates a portfolio item. Protected (Admin only).
+*   `GET /` - Gets all portfolio items, including `builtUpArea`. Supports search, category, featured, and pagination filters. Public.
+*   `GET /:slug` - Gets single portfolio item details by unique URL slug, including `builtUpArea`. Public.
+*   `POST /` - Creates a new portfolio item (Slug auto-generated from title); accepts optional string `builtUpArea`. Protected (Admin only).
+*   `PUT /:id` or `PATCH /:id` - Updates a portfolio item; accepts optional string `builtUpArea`. Protected (Admin only).
 *   `DELETE /:id` - Deletes a portfolio item. Protected (Admin only).
 
 #### 5. Admin Dashboard Module (`/api/admin/dashboard` & `/api/dashboard`)

@@ -14,6 +14,7 @@ router.get("/:slug", portfolioController.getBySlug);
 // Admin Protected Routes: Only logged-in admin users can manage portfolio entries
 router.post("/", authMiddleware, adminMiddleware, createPortfolioRules, validate, portfolioController.create);
 router.put("/:id", authMiddleware, adminMiddleware, updatePortfolioRules, validate, portfolioController.update);
+router.patch("/:id", authMiddleware, adminMiddleware, updatePortfolioRules, validate, portfolioController.update);
 router.delete("/:id", authMiddleware, adminMiddleware, portfolioController.delete);
 
 module.exports = router;

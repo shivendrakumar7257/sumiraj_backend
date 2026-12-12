@@ -22,6 +22,11 @@ const createPortfolioRules = [
     .isString()
     .withMessage("Description must be a string")
     .trim(),
+  body("builtUpArea")
+    .optional()
+    .isString()
+    .withMessage("Built-up area must be a string")
+    .trim(),
   body("thumbnail")
     .optional()
     .isString()
@@ -79,6 +84,11 @@ const updatePortfolioRules = [
     .optional()
     .isString()
     .withMessage("Description must be a string")
+    .trim(),
+  body("builtUpArea")
+    .optional()
+    .isString()
+    .withMessage("Built-up area must be a string")
     .trim(),
   body("thumbnail")
     .optional()
