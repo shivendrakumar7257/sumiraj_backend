@@ -14,6 +14,7 @@ router.get("/:slug", blogController.getBySlug);
 // Admin Protected Routes: Only logged-in admin users can manage blog entries
 router.post("/", authMiddleware, adminMiddleware, createBlogRules, validate, blogController.create);
 router.put("/:id", authMiddleware, adminMiddleware, updateBlogRules, validate, blogController.update);
+router.patch("/:id", authMiddleware, adminMiddleware, updateBlogRules, validate, blogController.update);
 router.delete("/:id", authMiddleware, adminMiddleware, blogController.delete);
 
 module.exports = router;

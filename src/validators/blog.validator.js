@@ -13,19 +13,19 @@ const createBlogRules = [
     .notEmpty()
     .withMessage("Blog content is required"),
   body("featuredImage")
-    .optional()
+    .optional({ values: "null" })
     .isString()
     .withMessage("Featured image must be a valid path/URL"),
   body("metaTitle")
-    .optional()
+    .optional({ values: "null" })
     .isString()
     .withMessage("Meta title must be a string"),
   body("metaDescription")
-    .optional()
+    .optional({ values: "null" })
     .isString()
     .withMessage("Meta description must be a string"),
   body("author")
-    .optional()
+    .optional({ values: "null" })
     .isString()
     .withMessage("Author must be a string"),
   body("isPublished")
@@ -50,19 +50,19 @@ const updateBlogRules = [
     .notEmpty()
     .withMessage("Blog content cannot be empty"),
   body("featuredImage")
-    .optional()
+    .optional({ values: "null" })
     .isString()
     .withMessage("Featured image must be a valid path/URL"),
   body("metaTitle")
-    .optional()
+    .optional({ values: "null" })
     .isString()
     .withMessage("Meta title must be a string"),
   body("metaDescription")
-    .optional()
+    .optional({ values: "null" })
     .isString()
     .withMessage("Meta description must be a string"),
   body("author")
-    .optional()
+    .optional({ values: "null" })
     .isString()
     .withMessage("Author must be a string"),
   body("isPublished")
